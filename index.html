@@ -1,125 +1,359 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Insurance Services | LIC & Star Health</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sanjay Kumar Prasad — Insurance Advisor</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+  <meta name="description" content="Sanjay Kumar Prasad — LIC & Star Health Insurance Advisor. Life, health, investment plans, claim support and policy management.">
   <style>
-    body{
-      margin:0;
-      font-family:Arial, sans-serif;
-      background:#f4f4f4;
-      color:#222;
+    :root{
+      --bg:#f7fbff;
+      --card:#ffffff;
+      --glass: rgba(255,255,255,0.7);
+      --muted:#6b7280;
+      --blue-600: #0f5fd7;
+      --blue-400: #4da0ff;
+      --glow: rgba(77,160,255,0.18);
+      --radius: 14px;
+      --maxw: 1100px;
+      --accent: linear-gradient(135deg,var(--blue-600),var(--blue-400));
     }
-    header{
-      background:#0057b7;
-      padding:20px;
-      color:#fff;
-      text-align:center;
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;color:#0b1b2b;background:var(--bg);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+    /* Header */
+    header{position:sticky;top:12px;z-index:30;display:flex;justify-content:center}
+    .nav-wrap{width:94%;max-width:var(--maxw);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px;border-radius:20px;background:linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.6));backdrop-filter: blur(8px);box-shadow: 0 6px 30px rgba(10,20,40,0.06);}
+    .brand{display:flex;gap:14px;align-items:center}
+    .logo{
+      width:56px;height:56px;border-radius:12px;display:grid;place-items:center;
+      background:var(--accent);color:white;font-weight:700;font-size:20px;
+      box-shadow: 0 6px 22px rgba(15,95,215,0.18), inset 0 -4px 12px rgba(255,255,255,0.06);
     }
-    nav{
-      background:#003d82;
-      padding:10px;
-      text-align:center;
+    .brand h4{font-family:Playfair Display, serif;margin:0;font-size:18px}
+    nav.desktop{display:flex;gap:14px;align-items:center}
+    nav.desktop a{padding:8px 12px;border-radius:10px;text-decoration:none;color:#08304d;font-weight:600}
+    nav.desktop a.cta{background:var(--blue-600);color:white;box-shadow: 0 8px 22px rgba(15,95,215,0.12)}
+    .menu-toggle{display:none;background:transparent;border:0;font-size:20px}
+
+    /* Hero */
+    .hero{width:94%;max-width:var(--maxw);margin:36px auto 24px;display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+    @media (max-width:980px){.hero{grid-template-columns:1fr;padding-bottom:0}}
+    .hero-left{padding:12px}
+    .eyebrow{display:inline-block;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(77,160,255,0.12), rgba(15,95,215,0.06));color:var(--blue-600);font-weight:600;margin-bottom:14px}
+    h1.hero-title{font-size:40px;line-height:1.02;margin:0 0 14px;font-weight:700}
+    p.lead{color:var(--muted);margin:0 0 20px}
+    .cta-row{display:flex;gap:12px;align-items:center;margin-top:8px}
+    .btn-primary{background:var(--blue-600);color:white;padding:12px 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;box-shadow:0 14px 40px rgba(15,95,215,0.12)}
+    .btn-secondary{background:transparent;border:1px solid rgba(10,20,40,0.06);padding:10px 14px;border-radius:12px;color:var(--muted);cursor:pointer}
+    .hero-note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+    /* hero card (right) */
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.72));border-radius:18px;padding:18px;box-shadow: 0 20px 50px rgba(10,20,40,0.06);backdrop-filter: blur(8px);position:relative;overflow:hidden}
+    .glow-blob{position:absolute;right:-60px;top:-40px;width:220px;height:220px;border-radius:50%;background:var(--glow);filter:blur(30px);transform:rotate(20deg);pointer-events:none}
+    .profile{display:flex;gap:14px;align-items:center}
+   .avatar{
+  width:86px;
+  height:86px;
+  border-radius:16px;
+  background:linear-gradient(180deg,#e9f3ff,#ffffff);
+  display:grid;
+  place-items:center;
+  font-weight:700;
+  color:var(--blue-600);
+  font-size:28px;
+  box-shadow:0 8px 30px rgba(29,74,152,0.08);
+}
+.meta h3{
+  margin:0;
+  font-size:18px;
+}
+
+    .meta p{margin:4px 0 0;color:var(--muted);font-size:14px}
+    .quick{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+    .quick a{flex:1;padding:10px;border-radius:12px;background:linear-gradient(90deg, rgba(15,95,215,0.06), rgba(77,160,255,0.04));text-decoration:none;color:var(--blue-600);font-weight:600;text-align:center}
+
+    /* services */
+    .section{width:94%;max-width:var(--maxw);margin:34px auto;padding:30px;border-radius:18px;background:linear-gradient(180deg,#fff, #fbfdff);box-shadow:0 18px 50px rgba(10,20,40,0.04)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    @media (max-width:980px){.grid{grid-template-columns:repeat(1,1fr)}}
+    .service-card{background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(250,250,255,0.9));padding:20px;border-radius:14px;border:1px solid #eef5ff;box-shadow:0 8px 26px rgba(15,95,215,0.04);transition:transform .35s ease}
+    .service-card:hover{transform:translateY(-8px)}
+    .service-card h4{margin:0 0 8px}
+    .service-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;color:var(--muted)}
+
+    /* benefits row */
+    .benefits{display:flex;gap:18px;align-items:stretch;margin-top:18px}
+    .benefit{flex:1;padding:18px;border-radius:12px;background:linear-gradient(180deg,#fbfdff,#ffffff);border:1px solid #eef6ff;box-shadow:0 8px 26px rgba(10,20,40,0.03)}
+    .benefit h4{margin:0 0 8px}
+    @media (max-width:980px){.benefits{flex-direction:column}}
+
+    /* contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 360px;gap:22px;align-items:start}
+    @media (max-width:980px){.contact-grid{grid-template-columns:1fr}}
+    .contact-card{padding:18px;border-radius:14px;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 12px 36px rgba(10,20,40,0.04);border:1px solid #eef6ff}
+    .field{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+    input,textarea{padding:12px;border-radius:10px;border:1px solid #e6eefc;font-size:14px}
+    textarea{min-height:120px;resize:vertical}
+    .contact-info{padding:18px;border-radius:14px;background:linear-gradient(180deg,#ffffff,#f7fbff);border:1px solid #eef6ff}
+    .contact-info p{margin:8px 0;color:var(--muted)}
+
+    /* footer */
+    footer{margin-top:34px;padding:28px 10px;background:transparent;text-align:center;color:var(--muted)}
+    .foot-inner{width:94%;max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+    @media (max-width:720px){.foot-inner{flex-direction:column;gap:8px}}
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:8px 12px;border-radius:999px;background:linear-gradient(90deg, rgba(77,160,255,0.10), rgba(15,95,215,0.04));color:var(--blue-600);font-weight:700}
+
+    /* WhatsApp floating button */
+    .whatsapp{
+      position:fixed;right:18px;bottom:18px;width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#18a86b,#00c851);display:grid;place-items:center;box-shadow:0 18px 50px rgba(0,200,120,0.18);z-index:60;
     }
-    nav a{
-      color:white;
-      margin:0 15px;
-      text-decoration:none;
-      font-weight:bold;
-    }
-    .hero{
-      padding:60px 20px;
-      background:white;
-      text-align:center;
-    }
-    .hero h1{font-size:32px; margin-bottom:10px;}
-    .section{
-      padding:40px 20px;
-      background:white;
-      margin:20px auto;
-      max-width:900px;
-      border-radius:10px;
-      box-shadow:0 2px 10px rgba(0,0,0,0.1);
-    }
-    h2{color:#003d82;}
-    .services{
-      display:flex;
-      flex-wrap:wrap;
-      gap:20px;
-      justify-content:center;
-    }
-    .card{
-      background:#f9f9f9;
-      padding:20px;
-      border-radius:10px;
-      width:260px;
-      box-shadow:0 2px 8px rgba(0,0,0,0.1);
-      text-align:center;
-    }
-    footer{
-      background:#003d82;
-      color:white;
-      text-align:center;
-      padding:15px;
-      margin-top:40px;
-    }
+    .whatsapp a{display:inline-block;width:100%;height:100%;border-radius:12px;color:white;font-size:22px;display:grid;place-items:center;text-decoration:none}
+
+    /* animations - small */
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.visible{opacity:1;transform:translateY(0)}
   </style>
 </head>
 <body>
+
   <header>
-    <h1>LIC & Star Health Insurance Services</h1>
-    <p>Your Trusted Insurance Advisor</p>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div class="logo">SK</div>
+        <div>
+          <h4>Sanjay Kumar Prasad</h4>
+          <div style="font-size:12px;color:var(--muted)">LIC & Star Health Advisor</div>
+        </div>
+      </div>
+
+      <nav class="desktop" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="cta">Get Consultation</a>
+      </nav>
+
+      <button class="menu-toggle" aria-label="Open menu" onclick="toggleMobile()">☰</button>
+    </div>
   </header>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-left">
+        <span class="eyebrow">Certified • Trusted • Local</span>
+        <h1 class="hero-title">Secure your family’s future — simple, clear insurance advice</h1>
+        <p class="lead">I help families choose LIC & Star Health plans that match their goals — protection, savings, and claim support.</p>
 
-  <section class="hero">
-    <h1>Secure Your Future With the Best Insurance Plans</h1>
-    <p>Life Insurance | Health Insurance | Investment Plans</p>
-  </section>
+        <div class="cta-row">
+          <button class="btn-primary" onclick="location.href='#contact'">Book a free consultation</button>
+          <button class="btn-secondary" onclick="openForm()">Contact & Request Callback</button>
+        </div>
 
-  <section id="about" class="section">
-    <h2>About</h2>
-    <p>
-      I am a certified LIC and Star Health Insurance Agent with years of experience in helping families and individuals select the right protection and investment plans. I provide complete guidance, claim support, and policy management.
-    </p>
-  </section>
-
-  <section id="services" class="section">
-    <h2>Insurance Services</h2>
-    <div class="services">
-      <div class="card">
-        <h3>LIC Life Insurance</h3>
-        <p>Endowment plans, Term plans, Money-back plans, Child future plans & more.</p>
+        <div class="hero-note">
+          Available for home visits in Sasaram (821115) • Over the phone assistance • Claim support & renewals
+        </div>
       </div>
-      <div class="card">
-        <h3>Star Health Insurance</h3>
-        <p>Cashless hospitalization, family health cover, senior citizen plans.</p>
-      </div>
-      <div class="card">
-        <h3>Investment & Savings</h3>
-        <p>Guaranteed return plans, pension plans, long-term wealth creation.</p>
-      </div>
-    </div>
-  </section>
 
-  <section id="contact" class="section">
-    <h2>Contact</h2>
-    <p><strong>Name:</strong> Sanjay Kumar Prasad</p>
-    <P><strong>FORM:</strong> <a href="https://docs.google.com/forms/d/e/1FAIpQLScn3JfixdJtBRK_tbl_zidGp3TxnXMpyMFVoshq5LMuqBPxgQ/viewform?usp=dialog">CONTACT</a></P>
-    <p><strong>Phone:</strong> +91 7004772321</p>
-    <p><strong>Email:</strong> contact.sanjaylic@gmail.com</p>
-    <p><strong>Address:</strong> Shivcolony,Faizalganj,Sasaram(821115)</p>
-    <p>Available for home visits, consultations, and policy renewal support.</p>
-  </section>
+      <aside class="hero-card reveal" id="heroCard">
+        <div class="glow-blob" aria-hidden="true"></div>
+        <div class="profile">
+          <div class="avatar" aria-hidden="true" style="font-size:26px;color:var(--blue-600);">SP</div>
+          <div class="meta">
+            <h3>Sanjay Kumar Prasad</h3>
+            <p class="muted">LIC & Star Health Agent — Sasaram</p>
+            <div style="margin-top:8px;font-size:13px;color:var(--muted)">Call: <strong style="color:var(--blue-600)">+91 70047 72321</strong></div>
+          </div>
+        </div>
+
+        <div class="quick" style="margin-top:16px">
+          <a href="tel:+917004772321">Call Now</a>
+          <a href="mailto:contact.sanjaylic@gmail.com">Email</a>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLScn3JfixdJtBRK_tbl_zidGp3TxnXMpyMFVoshq5LMuqBPxgQ/viewform?usp=dialog" target="_blank">Contact Form</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section reveal" id="about">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap">
+        <div>
+          <h2 style="margin:0 0 10px">About Sanjay</h2>
+          <p class="muted">A certified LIC & Star Health insurance advisor with years of experience helping clients choose policies for life protection, health emergencies and long-term savings. Personalized advice and full support through the policy lifecycle.</p>
+        </div>
+        <div style="min-width:220px"><span class="pill">Serving Sasaram • Home visits</span></div>
+      </div>
+
+      <div class="benefits" style="margin-top:20px">
+        <div class="benefit">
+          <h4>Human-first Advice</h4>
+          <p class="muted">I explain plans simply and suggest the most suitable options for your family.</p>
+        </div>
+        <div class="benefit">
+          <h4>Claim Support</h4>
+          <p class="muted">End-to-end help during claims so your family gets what they deserve, fast.</p>
+        </div>
+        <div class="benefit">
+          <h4>Affordable Plans</h4>
+          <p class="muted">From term life to senior citizen covers — options for every budget and need.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="services">
+      <h2 style="margin:0 0 18px">Services</h2>
+      <div class="grid">
+        <div class="service-card">
+          <h4>LIC Life Insurance</h4>
+          <div class="service-list">
+            <div>Term Plans & Rider Options</div>
+            <div>Endowment & Money-back</div>
+            <div>Child Education & Savings Plans</div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <h4>Star Health Plans</h4>
+          <div class="service-list">
+            <div>Family Floater & Individual Health</div>
+            <div>Senior Citizen & Critical Illness</div>
+            <div>Cashless Hospitalization Network</div>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <h4>Investment & Retirement</h4>
+          <div class="service-list">
+            <div>Pension & Annuity Plans</div>
+            <div>Guaranteed & Long-term Savings</div>
+            <div>Policy Review & Top-up Advice</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reveal" id="contact">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap">
+        <div style="flex:1;min-width:320px">
+          <h2 style="margin:0 0 10px">Get in touch</h2>
+          <p class="muted">Use the form or click the WhatsApp button to message directly. I'll respond quickly.</p>
+
+          <div class="contact-grid" style="margin-top:18px">
+            <div class="contact-card">
+              <div class="field">
+                <label class="muted">Your name</label>
+                <input id="name" placeholder="Full name">
+              </div>
+              <div class="field">
+                <label class="muted">Phone or WhatsApp</label>
+                <input id="phone" placeholder="+91 9xxxxxxxxx">
+              </div>
+              <div class="field">
+                <label class="muted">Message</label>
+                <textarea id="message" placeholder="Brief message (plans, age, city)"></textarea>
+              </div>
+              <div style="display:flex;gap:10px">
+                <button class="btn-primary" onclick="submitLead()">Request Callback</button>
+                <button class="btn-secondary" onclick="openForm()">Open Google Form</button>
+              </div>
+            </div>
+
+            <aside class="contact-info">
+              <h4 style="margin-top:0">Contact Info</h4>
+              <p><strong>Sanjay Kumar Prasad</strong></p>
+              <p class="muted">Phone: <a href="tel:+917004772321">+91 70047 72321</a></p>
+              <p class="muted">Email: <a href="mailto:contact.sanjaylic@gmail.com">contact.sanjaylic@gmail.com</a></p>
+              <p class="muted">Address: Shivcolony, Faizalganj, Sasaram (821115)</p>
+              <p style="margin-top:12px"><a class="cta-btn" href="https://docs.google.com/forms/d/e/1FAIpQLScn3JfixdJtBRK_tbl_zidGp3TxnXMpyMFVoshq5LMuqBPxgQ/viewform?usp=dialog" target="_blank">Open Contact Form</a></p>
+            </aside>
+          </div>
+        </div>
+
+        <div style="width:320px;min-width:260px">
+          <div class="card" style="text-align:center">
+            <h3 style="margin:6px 0">Why choose me?</h3>
+            <p class="muted">Personalized plans, genuine recommendations, and reliable after-sales support.</p>
+            <ul style="text-align:left;margin-top:12px;color:var(--muted)">
+              <li>Free consultation & needs assessment</li>
+              <li>Assistance with documentation & claims</li>
+              <li>Local support — home visits available</li>
+            </ul>
+            <div style="margin-top:12px">
+              <a class="cta-btn" href="tel:+917004772321">Call +91 70047 72321</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <footer>
-    © 2025 LIC & Star Health Insurance Agent | All Rights Reserved
+    <div class="foot-inner">
+      <div style="text-align:left">
+        <strong>Sanjay Kumar Prasad</strong><div class="muted">LIC & Star Health Agent</div>
+      </div>
+      <div class="muted">© <span id="year"></span> — All rights reserved</div>
+    </div>
   </footer>
+
+  <!-- WhatsApp floating -->
+  <div class="whatsapp" title="Chat on WhatsApp">
+    <a href="https://wa.me/917004772321?text=Hi%20Sanjay%2C%20I%20would%20like%20a%20consultation." target="_blank" rel="noopener">💬</a>
+  </div>
+
+  <script>
+    // small utilities & animations
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, {threshold: 0.14});
+    revealEls.forEach(el=> io.observe(el));
+
+    // submitLead: basic client-side capture that opens WhatsApp prefilled (works well on mobile)
+    function submitLead(){
+      const name = document.getElementById('name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !phone){
+        alert('Please enter your name and phone/WhatsApp number.');
+        return;
+      }
+      const text = encodeURIComponent(`Hello Sanjay, I am ${name}. ${msg ? 'Message: ' + msg : ''} Contact: ${phone}`);
+      // opens WhatsApp chat — fallback to mailto if not on phone
+      window.open(`https://wa.me/917004772321?text=${text}`, '_blank');
+    }
+
+    // open google form
+    function openForm(){
+      window.open('https://docs.google.com/forms/d/e/1FAIpQLScn3JfixdJtBRK_tbl_zidGp3TxnXMpyMFVoshq5LMuqBPxgQ/viewform?usp=dialog', '_blank');
+    }
+
+    // mobile menu (simple)
+    function toggleMobile(){
+      const nav = document.querySelector('nav.desktop');
+      if(nav.style.display === 'flex'){ nav.style.display = 'none'; }
+      else{ nav.style.display = 'flex'; nav.style.flexDirection = 'column'; nav.style.position = 'absolute'; nav.style.right = '18px'; nav.style.top = '76px'; nav.style.background = 'white'; nav.style.padding = '12px'; nav.style.borderRadius = '12px'; nav.style.boxShadow = '0 10px 30px rgba(10,20,40,0.08)'; }
+    }
+
+    // small UX: smooth scroll for internal anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        if(!id) return;
+        const el = document.getElementById(id);
+        if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  </script>
 </body>
 </html>
